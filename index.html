@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فروش اکانت</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Tahoma,system-ui,sans-serif;color:#fff;padding:18px 16px 40px;overflow-x:hidden;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#1b1464);background-size:300% 300%;background-attachment:fixed;animation:bg 14s ease infinite}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:fl 12s ease-in-out infinite;pointer-events:none}
+.b1{width:240px;height:240px;background:#7c3aed;top:-60px;right:-60px}
+.b2{width:220px;height:220px;background:#06b6d4;bottom:-50px;left:-70px;animation-delay:-4s}
+.b3{width:160px;height:160px;background:#ec4899;top:45%;left:30%;animation-delay:-8s;opacity:.25}
+@keyframes fl{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto}
+h1{font-size:21px;margin:6px 0 4px;background:linear-gradient(90deg,#fff,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12px;color:#c7d2fe;margin-bottom:14px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);transition:width .4s}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:12px 14px;margin-bottom:12px;opacity:0;transform:translateY(16px);animation:in .5s forwards;transition:border-color .2s,box-shadow .2s}
+@keyframes in{to{opacity:1;transform:none}}
+.card:focus-within{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.28)}
+.card.bad{border-color:#f87171}
+label{display:block;font-size:13px;color:#e0e7ff;margin-bottom:4px}
+input,textarea{width:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;padding:6px 0;resize:none}
+.err{color:#fca5a5;font-size:12px}
+#go{width:100%;border:0;border-radius:16px;padding:16px;margin-top:6px;font:inherit;font-size:17px;font-weight:bold;color:#fff;cursor:pointer;background:linear-gradient(90deg,#06b6d4,#7c3aed,#ec4899,#06b6d4);background-size:300% 100%;box-shadow:0 10px 30px rgba(124,58,237,.45);animation:slide 5s linear infinite,pulse 2.4s ease-in-out infinite;transition:transform .15s}
+#go:active{transform:scale(.96)}
+@keyframes slide{to{background-position:300% 0}}
+@keyframes pulse{50%{box-shadow:0 10px 42px rgba(236,72,153,.6)}}
+.msg{margin-top:12px;font-size:13px;color:#fca5a5;text-align:center}
+.foot{margin-top:22px;font-size:12px;color:#a5b4fc;line-height:1.9;direction:ltr;text-align:center}
+#lock{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:24px;background:rgba(15,12,41,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#lock .box{text-align:center;max-width:340px;padding:28px 22px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+#lock .t{font-size:40px;font-weight:bold;margin:10px 0;letter-spacing:2px;direction:ltr}
+#lock p{font-size:13px;color:#c7d2fe;line-height:1.9;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <h1>✨ ثبت اکانت برای فروش</h1>
+  <div class="sub">اطلاعات اکانت را کامل و دقیق وارد کنید</div>
+  <div class="bar"><i id="pb"></i></div>
+  <div id="f"></div>
+  <button id="go">🚀 ارسال اطلاعات</button>
+  <div class="msg" id="msg"></div>
+  <div class="foot">🆔 | @WKADMiN1<br>🛒 | @WISKISTOR<br>📸 | https://wkstore.ir</div>
+</div>
+<div id="lock"><div class="box"><div style="font-size:44px">⏳</div><b>حالت استراحت</b><div class="t" id="cd">00:00</div><p>به‌دلیل پاسخ اشتباه، موقتاً محدود شده‌اید.<br>بعد از پایان زمان یا برداشته شدن توسط ادمین، دوباره دکمه «فروش اکانت» را بزنید.</p></div></div>
+
+<script>
+var tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0f0c29"); tg.setBackgroundColor("#0f0c29"); } catch(e){} }
+function hap(t){ try { tg.HapticFeedback.notificationOccurred(t); } catch(e){} }
+
+var FIELDS = [
+  {k:"code",  t:"✅ کد اکانت :", num:1},
+  {k:"range", t:"🔝 رنج :", num:1},
+  {k:"elite", t:"♾ سیزن های الایت :", num:1},
+  {k:"linked",t:"🔐 لینک شده :"},
+  {k:"desc",  t:"💎 توضیحات :", area:1},
+  {k:"price", t:"❗ قیمت اکانت :", num:1}
+];
+var MAX_FAILS = 3, fails = 0;
+var D = {"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+function norm(s){ return s.trim().replace(/[۰-۹٠-٩]/g, function(c){ return D[c]; }); }
+function valid(f, v){ return f.num ? /^[0-9]+$/.test(v) : v.length > 0; }
+function val(f){ var v = document.getElementById(f.k).value; return f.num ? norm(v) : v.trim(); }
+
+var box = document.getElementById("f");
+FIELDS.forEach(function(f, i){
+  var c = document.createElement("div"); c.className = "card"; c.id = "c_" + f.k; c.style.animationDelay = (i * 0.08) + "s";
+  var l = document.createElement("label"); l.htmlFor = f.k; l.textContent = f.t;
+  var el = document.createElement(f.area ? "textarea" : "input");
+  el.id = f.k; el.autocomplete = "off"; if (f.area) el.rows = 3; else if (f.num) el.inputMode = "numeric";
+  el.oninput = progress;
+  var e = document.createElement("div"); e.className = "err"; e.id = "e_" + f.k;
+  c.appendChild(l); c.appendChild(el); c.appendChild(e); box.appendChild(c);
+});
+function progress(){
+  var n = 0; FIELDS.forEach(function(f){ if (valid(f, val(f))) n++; });
+  document.getElementById("pb").style.width = (n / FIELDS.length * 100) + "%";
+}
+
+/* ---- حالت استراحت (از طرف ربات با پارامتر b) ---- */
+var b = +(new URLSearchParams(location.search).get("b")) * 1000;
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function tick(){
+  var left = Math.ceil((b - Date.now()) / 1000);
+  if (left <= 0) { document.getElementById("lock").style.display = "none"; return false; }
+  document.getElementById("cd").textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60);
+  return true;
+}
+if (b > Date.now()) { document.getElementById("lock").style.display = "flex"; tick(); var iv = setInterval(function(){ if (!tick()) clearInterval(iv); }, 1000); }
+
+document.getElementById("go").onclick = function(){
+  var msg = document.getElementById("msg"); msg.textContent = "";
+  var data = {}, ok = true;
+  FIELDS.forEach(function(f){
+    var v = val(f), good = valid(f, v), c = document.getElementById("c_" + f.k);
+    c.classList.toggle("bad", !good);
+    document.getElementById("e_" + f.k).textContent = good ? "" : (f.num ? "فقط عدد وارد کنید" : "این بخش را پر کنید");
+    if (!good) { ok = false; c.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}], {duration:320}); }
+    else data[f.k] = v;
+  });
+  if (!ok) {
+    hap("error"); fails++;
+    if (fails >= MAX_FAILS) {
+      msg.textContent = "⛔ ۳ بار اشتباه! ربات شما را ۱۰ دقیقه در حالت استراحت می‌گذارد.";
+      setTimeout(function(){ if (tg && tg.sendData) tg.sendData(JSON.stringify({locked: true})); }, 900);
+    }
+    return;
+  }
+  fails = 0; hap("success");
+  if (tg && tg.sendData) tg.sendData(JSON.stringify(data));
+  else msg.textContent = "این صفحه را از داخل ربات تلگرام باز کنید.";
+};
+</script>
+</body>
+</html>
